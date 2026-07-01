@@ -219,6 +219,7 @@ export default function Home() {
             <p className="text-sm font-semibold uppercase tracking-[0.18em]">
               Contact
             </p>
+            <p className="mt-3 text-base font-semibold">Name: Kaining</p>
             <h2 className="mt-3 max-w-3xl text-4xl font-semibold sm:text-6xl">
               Ready for Figma handoff, GitHub import, and Vercel preview.
             </h2>
