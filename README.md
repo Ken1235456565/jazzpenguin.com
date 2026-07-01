@@ -1,7 +1,7 @@
 # jazzpenguin.com
 
-A static personal portfolio website for `jazzpenguin.com`, built with Next.js,
-TypeScript, and Tailwind CSS.
+A static music-tech personal portfolio website for `jazzpenguin.com`, built with
+Next.js, TypeScript, and Tailwind CSS.
 
 ## Stack
 
