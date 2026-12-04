@@ -34,3 +34,9 @@ the project settings:
 
 Use the DNS records shown by Vercel for the domain provider where the domain was
 purchased.
+
+## HTML blog publishing
+
+The Webflow portfolio at https://teens-portfolio.webflow.io/blog reads the automatically generated article index from this deployment. Add an HTML article under `content/blog/<slug>/index.html`, with optional relative images/assets. Include `<title>`, `description`, `blog:category`, and `article:published_time` metadata. Remove `blog:draft=true` to publish. New categories are discovered automatically.
+
+Run `npm run test:blog` and `npm run build`, then push main. Vercel rebuilds the index and serves the original HTML at `/articles/<slug>/index.html`. No individual Webflow page or manual index entry is needed. See `content/blog/AGENTS.md` for the AI publishing procedure and `templates/article.html` for a starter. No article samples are published.

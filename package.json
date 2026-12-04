@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prebuild": "node scripts/build-blog.mjs",
+    "predev": "node scripts/build-blog.mjs",
+    "build:blog": "node scripts/build-blog.mjs",
+    "test:blog": "node --test scripts/build-blog.test.mjs"
   },
   "dependencies": {
     "next": "16.2.10",

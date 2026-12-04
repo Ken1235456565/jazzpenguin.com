@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated HTML article publishing output
+/public/articles/
+/public/blog-index.json
