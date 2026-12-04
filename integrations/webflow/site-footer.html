@@ -1,0 +1,31 @@
+<script id="kennie-shared-header">
+(() => {
+  const links = [
+    {label: 'Blog', href: '/blog', className: 'k-top-blog'},
+    {label: 'Résumé', href: '/resume', className: 'k-top-resume'},
+    {label: 'Contact', href: '/about#contact', className: ''}
+  ];
+  function syncHeaders() {
+    document.querySelectorAll('.kz[data-kennie-prototype] header .k-name-row').forEach(row => {
+      row.querySelectorAll(':scope > a.k-top-resume, :scope > a.k-contact').forEach(link => link.remove());
+      const groups = [...row.querySelectorAll(':scope > .k-top-actions')];
+      const group = groups.shift() || document.createElement('div');
+      groups.forEach(duplicate => duplicate.remove());
+      group.className = 'k-top-actions';
+      group.setAttribute('aria-label', 'Quick links');
+      group.replaceChildren(...links.map(item => {
+        const link = document.createElement('a');
+        link.className = ['k-contact', item.className].filter(Boolean).join(' ');
+        link.href = item.href;
+        link.textContent = item.label;
+        if (!item.href.includes('#') && location.pathname.replace(/\/$/, '') === item.href) link.setAttribute('aria-current', 'page');
+        return link;
+      }));
+      row.append(group);
+      row.dataset.headerSynced = 'true';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncHeaders, {once: true});
+  else syncHeaders();
+})();
+</script>

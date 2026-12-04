@@ -1,0 +1,90 @@
+<style id="kennie-desktop-layout">
+/* Shared portfolio scale, page boundaries and header actions. */
+.kz[data-kennie-prototype][data-page] > .k-wrap {
+  zoom: 1 !important;
+  width: 92%;
+  max-width: 1536px;
+  margin-inline: auto;
+  padding: 24px 0;
+}
+.kz[data-kennie-prototype][data-page] header .k-name-row {
+  justify-content: flex-start;
+  gap: 24px;
+  padding-bottom: 20px;
+}
+.kz[data-kennie-prototype][data-page] header .k-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-left: auto;
+}
+.kz[data-kennie-prototype][data-page] header .k-top-actions a.k-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  margin: 0;
+  border: 1px solid #fff;
+  background: #fff;
+  color: #000;
+  font: 18px/26px Arial, Helvetica, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.kz[data-kennie-prototype][data-page] header .k-top-actions a.k-contact:hover {
+  background: #ddd;
+  border-color: #ddd;
+}
+.kz[data-kennie-prototype][data-page] header .k-top-actions a.k-contact:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.kz[data-kennie-prototype][data-page] .k-header-main {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr);
+  gap: 40px;
+  padding-top: 24px;
+}
+.kz[data-kennie-prototype][data-page] header .k-nav {
+  width: 100%;
+  grid-template-columns: repeat(3, max-content);
+  column-gap: 24px;
+  justify-content: space-between;
+  justify-self: end;
+}
+.kz[data-kennie-prototype][data-page] header .k-nav-group:last-child {
+  align-items: flex-end;
+  text-align: right;
+}
+.kz[data-kennie-prototype][data-page] .k-header-quote {
+  font-size: 16px;
+  line-height: 25px;
+}
+.kz[data-kennie-prototype][data-page] .k-header-credit { margin-top: 8px; }
+@media (min-width: 992px) {
+  .kz[data-kennie-prototype][data-page] .k-grid,
+  .kz[data-page="home"] main .k-directions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .kz[data-kennie-prototype][data-page] .k-header-main { grid-template-columns: 1fr; gap: 20px; }
+  .kz[data-kennie-prototype][data-page] header .k-nav { width: min(100%, 760px); }
+}
+@media (max-width: 767px) {
+  .kz[data-kennie-prototype][data-page] > .k-wrap { width: auto; padding: 20px; }
+  .kz[data-kennie-prototype][data-page] header .k-name-row { flex-wrap: wrap; gap: 16px; padding-bottom: 16px; }
+  .kz[data-kennie-prototype][data-page] header .k-top-actions { gap: 8px; }
+  .kz[data-kennie-prototype][data-page] header .k-top-actions a.k-contact { padding: 8px 14px; font-size: 16px; }
+  .kz[data-kennie-prototype][data-page] .k-header-main { grid-template-columns: 1fr; gap: 16px; padding-top: 20px; }
+  .kz[data-kennie-prototype][data-page] header .k-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+  .kz[data-kennie-prototype][data-page] header .k-nav a { font-size: 16px; line-height: 24px; }
+  .kz[data-kennie-prototype][data-page] .k-header-quote { font-size: 14px; line-height: 23px; }
+  .kz[data-kennie-prototype][data-page] .k-header-credit { font-size: 12px; line-height: 20px; }
+}
+@media (max-width: 479px) {
+  .kz[data-kennie-prototype][data-page] header .k-top-actions { width: 100%; margin: 0; justify-content: flex-end; }
+}
+</style>
