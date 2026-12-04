@@ -42,7 +42,7 @@ export function metadata(html, relative) {
 async function walk(dir, prefix = '') {
   const files = [];
   for (const item of await readdir(dir, { withFileTypes: true })) {
-    if (item.name.startsWith('.') || item.name.startsWith('_')) continue;
+    if (item.name.startsWith('.') || item.name.startsWith('_') || /^(AGENTS|CLAUDE|README)\.md$/i.test(item.name)) continue;
     if (item.isSymbolicLink()) throw new Error('Blog content must not contain symlinks');
     const relative = prefix + item.name;
     if (item.isDirectory()) files.push(...await walk(path.join(dir, item.name), relative + '/'));

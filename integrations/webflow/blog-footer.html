@@ -1,0 +1,118 @@
+<script>
+(() => {
+  const root = document.querySelector('[data-page="blog"]');
+  if (!root) return;
+  const category = root.querySelector('[data-blog-category]');
+  const search = root.querySelector('[data-blog-search]');
+  const sort = root.querySelector('[data-blog-sort]');
+  const list = root.querySelector('[data-blog-list]');
+  const count = root.querySelector('[data-blog-count]');
+  const empty = root.querySelector('[data-blog-empty]');
+  const error = root.querySelector('[data-blog-error]');
+  const host = 'https://jazzpenguin-com.vercel.app';
+  const baseCategories = ['Engineering', 'Research', 'HPC', 'ML / DL', 'Data Visualization', 'Art', 'Notes'];
+  let articles = [];
+  let loaded = false;
+  let loading = false;
+
+  function readQuery() {
+    const params = new URLSearchParams(location.search);
+    const requested = params.get('category') || 'all';
+    category.value = [...category.options].some(x => x.value === requested) ? requested : 'all';
+    search.value = params.get('q') || '';
+    sort.value = ['newest', 'oldest', 'title'].includes(params.get('sort')) ? params.get('sort') : 'newest';
+  }
+
+  function writeQuery() {
+    const url = new URL(location.href);
+    for (const [key, value, fallback] of [['category', category.value, 'all'], ['q', search.value.trim(), ''], ['sort', sort.value, 'newest']]) {
+      if (value === fallback) url.searchParams.delete(key);
+      else url.searchParams.set(key, value);
+    }
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }
+
+  function articleLink(article) {
+    const link = document.createElement('a');
+    link.className = 'k-blog-entry';
+    link.href = article.url;
+    const meta = document.createElement('p');
+    meta.className = 'k-meta';
+    let date = '';
+    if (article.date) {
+      const parsed = new Date(article.date + 'T12:00:00Z');
+      if (!Number.isNaN(parsed.valueOf())) date = parsed.toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'});
+    }
+    meta.textContent = [article.category, date].filter(Boolean).join(' · ');
+    const title = document.createElement('h2');
+    title.textContent = article.title;
+    link.append(meta, title);
+    if (article.description) {
+      const description = document.createElement('p');
+      description.textContent = article.description;
+      link.append(description);
+    }
+    return link;
+  }
+
+  function render(updateUrl = false) {
+    if (updateUrl) writeQuery();
+    if (!loaded) return;
+    const term = search.value.trim().toLocaleLowerCase();
+    const filtered = articles.filter(article =>
+      (category.value === 'all' || article.category === category.value) &&
+      (!term || [article.title, article.description, article.category, ...article.tags].join(' ').toLocaleLowerCase().includes(term))
+    ).sort((a, b) => sort.value === 'title' ? a.title.localeCompare(b.title) :
+      (sort.value === 'oldest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)) || a.title.localeCompare(b.title));
+    list.replaceChildren(...filtered.map(articleLink));
+    count.textContent = `${filtered.length} ${filtered.length === 1 ? 'article' : 'articles'}`;
+    empty.hidden = filtered.length > 0;
+    empty.querySelector('h2').textContent = articles.length ? 'No articles match' : 'No articles yet';
+    empty.querySelector('p').textContent = articles.length ? 'Try another category or clear your search.' : 'Writing is on the way.';
+  }
+
+  async function load() {
+    if (loading) return;
+    loading = true;
+    error.hidden = true;
+    empty.hidden = true;
+    count.textContent = 'Loading articles…';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(host + '/blog-index.json', {cache: 'no-cache', signal: controller.signal});
+      if (!response.ok) throw new Error('Article index unavailable');
+      const data = await response.json();
+      if (data.version !== 1 || !Array.isArray(data.articles)) throw new Error('Invalid article index');
+      articles = data.articles.map(article => {
+        const url = new URL(article.url);
+        if (url.origin !== host || !url.pathname.startsWith('/articles/') || !/\.html?$/i.test(url.pathname) || typeof article.title !== 'string') throw new Error('Invalid article link');
+        return {title: article.title, url: url.href, category: String(article.category || 'Notes'), description: String(article.description || ''), date: String(article.date || ''), tags: Array.isArray(article.tags) ? article.tags.map(String) : []};
+      });
+      const names = [...new Set([...baseCategories, ...articles.map(article => article.category)])];
+      category.replaceChildren(new Option('All categories', 'all'), ...names.map(name => new Option(name, name)));
+      loaded = true;
+      readQuery();
+      render();
+      root.dataset.blogState = 'ready';
+    } catch {
+      count.textContent = 'Articles unavailable';
+      error.hidden = false;
+      root.dataset.blogState = 'error';
+    } finally {
+      clearTimeout(timer);
+      loading = false;
+    }
+  }
+
+  category.addEventListener('change', () => render(true));
+  search.addEventListener('input', () => render(true));
+  sort.addEventListener('change', () => render(true));
+  root.querySelector('[data-blog-clear]').addEventListener('click', () => {
+    category.value = 'all'; search.value = ''; sort.value = 'newest'; render(true);
+  });
+  root.querySelector('[data-blog-retry]').addEventListener('click', load);
+  addEventListener('popstate', () => { readQuery(); render(); });
+  load();
+})();
+</script>

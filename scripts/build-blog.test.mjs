@@ -26,11 +26,13 @@ test('Build publishes original HTML and assets, excludes drafts, sorts and remov
     await writeFile(path.join(source, 'gpu/plot.svg'), '<svg/>');
     await writeFile(path.join(source, 'older.html'), '<head><title>Older</title><meta name="blog:date" content="2026-01-01"></head>');
     await writeFile(path.join(source, 'draft.html'), '<head><title>Draft</title><meta name="blog:draft" content="true"></head>');
+    await writeFile(path.join(source, 'AGENTS.md'), 'Authoring instructions');
     const result = await buildBlog(source, output, index);
     assert.deepEqual(result.articles.map(x => x.title), ['GPU article', 'Older']);
     assert.equal(await readFile(path.join(output, 'gpu/index.html'), 'utf8'), original);
     await access(path.join(output, 'gpu/plot.svg'));
     await assert.rejects(access(path.join(output, 'draft.html')));
+    await assert.rejects(access(path.join(output, 'AGENTS.md')));
     await rm(path.join(source, 'older.html'));
     await buildBlog(source, output, index);
     await assert.rejects(access(path.join(output, 'older.html')));
