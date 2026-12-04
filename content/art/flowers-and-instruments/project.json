@@ -1,0 +1,116 @@
+{
+  "title": "Flowers & Instruments",
+  "medium": "Painting",
+  "format": "Images",
+  "tags": [
+    "Painting",
+    "Flowers",
+    "Instruments",
+    "Colour studies"
+  ],
+  "description": "Paintings exploring flowers, musical instruments, colour and expressive brushwork.",
+  "url": "https://teens-portfolio.webflow.io/flowers-and-instruments",
+  "order": 1,
+  "cover": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b12854f8bdf7095bf6391bd_flowers-instruments-04-preview.webp",
+  "gallery": [
+    {
+      "id": "artwork-01",
+      "src": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b12854e905c31517f49ce44_flowers-instruments-01.webp",
+      "thumbnail": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b12854f905c31517f49ce54_flowers-instruments-01-preview.webp",
+      "alt": "Orange and rust sunflowers on yellow paper",
+      "caption": "Orange and rust sunflowers on yellow paper",
+      "width": 1452,
+      "height": 1083
+    },
+    {
+      "id": "artwork-02",
+      "src": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b12854f677aeabd300ca8e9_flowers-instruments-02.webp",
+      "thumbnail": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b12854f564efd5c68650c26_flowers-instruments-02-preview.webp",
+      "alt": "Yellow and orange flowers on purple-magenta paper",
+      "caption": "Yellow and orange flowers on purple-magenta paper",
+      "width": 1169,
+      "height": 1346
+    },
+    {
+      "id": "artwork-03",
+      "src": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b12854f12a40d217d6f8cf5_flowers-instruments-03.webp",
+      "thumbnail": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b12854f12a40d217d6f8d21_flowers-instruments-03-preview.webp",
+      "alt": "Flowers and a blue string instrument on purple paper",
+      "caption": "Flowers and a blue string instrument on purple paper",
+      "width": 1494,
+      "height": 1052
+    },
+    {
+      "id": "artwork-04",
+      "src": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b12854fb6d5c71aec0005bf_flowers-instruments-04.webp",
+      "thumbnail": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b12854f8bdf7095bf6391bd_flowers-instruments-04-preview.webp",
+      "alt": "Sunflowers and a green string instrument on pink paper",
+      "caption": "Sunflowers and a green string instrument on pink paper",
+      "width": 1462,
+      "height": 1076
+    },
+    {
+      "id": "artwork-05",
+      "src": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b128550f7c5c29d3a4a8567_flowers-instruments-05.webp",
+      "thumbnail": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b1285508bdf7095bf6391e0_flowers-instruments-05-preview.webp",
+      "alt": "Green and cream flowers on purple paper",
+      "caption": "Green and cream flowers on purple paper",
+      "width": 1437,
+      "height": 1095
+    },
+    {
+      "id": "artwork-06",
+      "src": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b128550cb414801d9297ef2_flowers-instruments-06.webp",
+      "thumbnail": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b1285500db63196c283922e_flowers-instruments-06-preview.webp",
+      "alt": "Pink and blue sunflowers on yellow paper",
+      "caption": "Pink and blue sunflowers on yellow paper",
+      "width": 1470,
+      "height": 1070
+    },
+    {
+      "id": "artwork-07",
+      "src": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b1285500db63196c283923e_flowers-instruments-07.webp",
+      "thumbnail": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b1285500c3d0346f634c854_flowers-instruments-07-preview.webp",
+      "alt": "Mint green sunflowers on yellow paper",
+      "caption": "Mint green sunflowers on yellow paper",
+      "width": 1453,
+      "height": 1083
+    },
+    {
+      "id": "artwork-08",
+      "src": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b128550cd86a00c0f87972d_flowers-instruments-08.webp",
+      "thumbnail": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b128550905c31517f49cf6c_flowers-instruments-08-preview.webp",
+      "alt": "Pale string instrument and blue flower on yellow paper",
+      "caption": "Pale string instrument and blue flower on yellow paper",
+      "width": 1463,
+      "height": 1075
+    },
+    {
+      "id": "artwork-09",
+      "src": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b128551f7c5bec53f21344b_flowers-instruments-09.webp",
+      "thumbnail": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b1285510db63196c2839261_flowers-instruments-09-preview.webp",
+      "alt": "Purple iris with long green leaves",
+      "caption": "Purple iris with long green leaves",
+      "width": 1052,
+      "height": 1495
+    },
+    {
+      "id": "artwork-10",
+      "src": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b1285511d2f4985fc7ba82b_flowers-instruments-10.webp",
+      "thumbnail": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b1285518bdf7095bf63934e_flowers-instruments-10-preview.webp",
+      "alt": "Colourful flower heads on green paper",
+      "caption": "Colourful flower heads on green paper",
+      "width": 1444,
+      "height": 1089
+    },
+    {
+      "id": "artwork-11",
+      "src": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b128551c4907385cf4d6a94_flowers-instruments-11.webp",
+      "thumbnail": "https://cdn.prod.website-files.com/6b0d2e5fa885b456c23eb291/6b128551f7c5bec53f213481_flowers-instruments-11-preview.webp",
+      "alt": "Blue floral watercolour on ivory paper",
+      "caption": "Blue floral watercolour on ivory paper",
+      "width": 1492,
+      "height": 1054
+    }
+  ]
+}

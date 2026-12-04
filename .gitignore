@@ -43,3 +43,7 @@ next-env.d.ts
 # Generated HTML article publishing output
 /public/articles/
 /public/blog-index.json
+
+# Generated Art index and local image assets
+/public/art-index.json
+/public/art-assets/
