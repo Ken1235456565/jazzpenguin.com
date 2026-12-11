@@ -16,6 +16,53 @@ test('HTML metadata preserves titles, categories, dates and safe URLs', () => {
   assert.throws(() => metadata('<head><title>T</title><meta name="blog:date" content="tomorrow"></head>', 'bad.html'), /ISO/);
 });
 
+test('Project month metadata retains bilingual periods and independent follow-up months', () => {
+  const html = `<head><title>Project</title>
+    <meta name="article:published_time" content="2026-12-11">
+    <meta name="blog:title:zh" content="项目">
+    <meta name="blog:description:zh" content="中文摘要">
+    <meta name="blog:project" content="Bloom">
+    <meta name="blog:project-period" content="Jun–Nov 2026; follow-up Dec 2026">
+    <meta name="blog:project-period:zh" content="2026年6—11月；后续工作于12月">
+    <meta name="blog:project-start-month" content="2026-06">
+    <meta name="blog:project-end-month" content="2026-11">
+    <meta name="blog:followup-month" content="2026-12">
+    <meta name="blog:month-basis" content="Resume">
+    <meta name="blog:month-basis:zh" content="简历"></head>`;
+  const record = metadata(html, 'project/index.html');
+  assert.equal(record.date, '2026-12-11');
+  assert.equal(record.project, 'Bloom');
+  assert.equal(record.titleZh, '项目');
+  assert.equal(record.descriptionZh, '中文摘要');
+  assert.equal(record.projectPeriod, 'Jun–Nov 2026; follow-up Dec 2026');
+  assert.equal(record.projectPeriodZh, '2026年6—11月；后续工作于12月');
+  assert.equal(record.projectStartMonth, '2026-06');
+  assert.equal(record.projectEndMonth, '2026-11');
+  assert.equal(record.followupMonth, '2026-12');
+  assert.equal(record.monthBasis, 'Resume');
+  assert.equal(record.monthBasisZh, '简历');
+  for (const invalid of ['2026-06-01', '2026-00', '2026-13']) {
+    assert.throws(() => metadata(html.replace('content="2026-06"', `content="${invalid}"`), 'invalid.html'), /YYYY-MM/);
+  }
+  assert.throws(() => metadata(html.replace('content="2026-06"', 'content="2026-12"'), 'reversed.html'), /start month/);
+});
+
+test('Index orders by project month without treating follow-up or writing dates as project dates', async () => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), 'kennie-blog-months-'));
+  try {
+    const source = path.join(temp, 'content');
+    await mkdir(source);
+    for (const [name, month, published] of [['Spring', '2026-04', '2026-12-11'], ['Autumn', '2026-11', '2026-12-01'], ['Legacy', '', '2026-08-01']]) {
+      await writeFile(path.join(source, name + '.html'), `<head><title>${name}</title><meta name="article:published_time" content="${published}"><meta name="blog:project-start-month" content="${month}"><meta name="blog:followup-month" content="2026-12"></head>`);
+    }
+    const result = await buildBlog(source, path.join(temp, 'articles'), path.join(temp, 'index.json'));
+    assert.deepEqual(result.articles.map(article => article.title), ['Autumn', 'Legacy', 'Spring']);
+    assert.equal(result.articles.at(-1).date, '2026-12-11');
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
 test('Build publishes original HTML and assets, excludes drafts, sorts and removes stale posts', async () => {
   const temp = await mkdtemp(path.join(os.tmpdir(), 'kennie-blog-'));
   try {

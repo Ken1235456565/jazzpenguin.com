@@ -10,6 +10,18 @@
   const empty = root.querySelector('[data-blog-empty]');
   const error = root.querySelector('[data-blog-error]');
   const host = 'https://jazzpenguin-com.vercel.app';
+  if (!root.querySelector('[data-blog-library]')) {
+    const directory = document.createElement('p');
+    directory.className = 'k-resource-links';
+    const link = document.createElement('a');
+    link.href = host + '/blog-library.html';
+    link.dataset.blogLibrary = '';
+    link.textContent = 'Bilingual article library / 双语文章目录';
+    directory.append(link);
+    root.querySelector('.k-blog-controls').before(directory);
+  }
+  sort.querySelector('[value="newest"]').textContent = 'Project month · newest first';
+  sort.querySelector('[value="oldest"]').textContent = 'Project month · oldest first';
   const baseCategories = ['Engineering', 'Research', 'HPC', 'ML / DL', 'Data Visualization', 'Art', 'Notes'];
   let articles = [];
   let loaded = false;
@@ -38,12 +50,12 @@
     link.href = article.url;
     const meta = document.createElement('p');
     meta.className = 'k-meta';
-    let date = '';
-    if (article.date) {
+    let period = article.projectPeriod;
+    if (!period && article.date) {
       const parsed = new Date(article.date + 'T12:00:00Z');
-      if (!Number.isNaN(parsed.valueOf())) date = parsed.toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'});
+      if (!Number.isNaN(parsed.valueOf())) period = parsed.toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'});
     }
-    meta.textContent = [article.category, date].filter(Boolean).join(' · ');
+    meta.textContent = [article.category, period].filter(Boolean).join(' · ');
     const title = document.createElement('h2');
     title.textContent = article.title;
     link.append(meta, title);
@@ -55,15 +67,19 @@
     return link;
   }
 
+  function projectMonth(article) {
+    return article.projectStartMonth || article.projectEndMonth || article.date;
+  }
+
   function render(updateUrl = false) {
     if (updateUrl) writeQuery();
     if (!loaded) return;
     const term = search.value.trim().toLocaleLowerCase();
     const filtered = articles.filter(article =>
       (category.value === 'all' || article.category === category.value) &&
-      (!term || [article.title, article.description, article.category, ...article.tags].join(' ').toLocaleLowerCase().includes(term))
+      (!term || [article.title, article.titleZh, article.description, article.descriptionZh, article.project, article.category, ...article.tags].join(' ').toLocaleLowerCase().includes(term))
     ).sort((a, b) => sort.value === 'title' ? a.title.localeCompare(b.title) :
-      (sort.value === 'oldest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)) || a.title.localeCompare(b.title));
+      (sort.value === 'oldest' ? projectMonth(a).localeCompare(projectMonth(b)) : projectMonth(b).localeCompare(projectMonth(a))) || a.title.localeCompare(b.title));
     list.replaceChildren(...filtered.map(articleLink));
     count.textContent = `${filtered.length} ${filtered.length === 1 ? 'article' : 'articles'}`;
     empty.hidden = filtered.length > 0;
@@ -87,7 +103,19 @@
       articles = data.articles.map(article => {
         const url = new URL(article.url);
         if (url.origin !== host || !url.pathname.startsWith('/articles/') || !/\.html?$/i.test(url.pathname) || typeof article.title !== 'string') throw new Error('Invalid article link');
-        return {title: article.title, url: url.href, category: String(article.category || 'Notes'), description: String(article.description || ''), date: String(article.date || ''), tags: Array.isArray(article.tags) ? article.tags.map(String) : []};
+        return {
+          title: article.title, url: url.href,
+          titleZh: String(article.titleZh || ''),
+          category: String(article.category || 'Notes'),
+          description: String(article.description || ''),
+          descriptionZh: String(article.descriptionZh || ''),
+          date: String(article.date || ''),
+          project: String(article.project || ''),
+          projectPeriod: String(article.projectPeriod || ''),
+          projectStartMonth: String(article.projectStartMonth || ''),
+          projectEndMonth: String(article.projectEndMonth || ''),
+          tags: Array.isArray(article.tags) ? article.tags.map(String) : [],
+        };
       });
       const names = [...new Set([...baseCategories, ...articles.map(article => article.category)])];
       category.replaceChildren(new Option('All categories', 'all'), ...names.map(name => new Option(name, name)));

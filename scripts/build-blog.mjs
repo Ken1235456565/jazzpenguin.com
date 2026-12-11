@@ -27,11 +27,28 @@ export function metadata(html, relative) {
   if (!title) throw new Error(`${relative}: add a nonempty <title>`);
   const date = values['article:published_time'] || values['blog:date'] || '';
   if (date && !/^\d{4}-\d{2}-\d{2}(T.*)?$/.test(date)) throw new Error(`${relative}: use an ISO publication date`);
+  const projectStartMonth = values['blog:project-start-month'] || '';
+  const projectEndMonth = values['blog:project-end-month'] || '';
+  const followupMonth = values['blog:followup-month'] || '';
+  for (const month of [projectStartMonth, projectEndMonth, followupMonth]) {
+    if (month && !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new Error(`${relative}: use YYYY-MM for project months`);
+  }
+  if (projectStartMonth && projectEndMonth && projectStartMonth > projectEndMonth) throw new Error(`${relative}: project start month must precede its end month`);
   return {
     title,
+    titleZh: values['blog:title:zh'] || '',
     description: values.description || '',
+    descriptionZh: values['blog:description:zh'] || '',
     category: values['blog:category'] || 'Notes',
     date: date.slice(0, 10),
+    project: values['blog:project'] || '',
+    projectPeriod: values['blog:project-period'] || '',
+    projectPeriodZh: values['blog:project-period:zh'] || '',
+    projectStartMonth,
+    projectEndMonth,
+    followupMonth,
+    monthBasis: values['blog:month-basis'] || '',
+    monthBasisZh: values['blog:month-basis:zh'] || '',
     tags: (values.keywords || '').split(',').map(x => x.trim()).filter(Boolean),
     draft: /^(true|1|yes)$/i.test(values['blog:draft'] || ''),
     path: `/articles/${relative.split('/').map(encodeURIComponent).join('/')}`,
@@ -71,7 +88,9 @@ export async function buildBlog(sourceDirectory = source, outputDirectory = outp
     await mkdir(path.dirname(destination), { recursive: true });
     await cp(path.join(sourceDirectory, relative), destination);
   }
-  articles.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+  // Project months stay separate from publication dates and later verification.
+  const sortMonth = article => article.projectStartMonth || article.projectEndMonth || article.date;
+  articles.sort((a, b) => sortMonth(b).localeCompare(sortMonth(a)) || a.title.localeCompare(b.title));
   const index = { version: 1, articles };
   await mkdir(path.dirname(indexFile), { recursive: true });
   await writeFile(indexFile, JSON.stringify(index, null, 2) + '\n');
