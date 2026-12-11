@@ -8,6 +8,7 @@ This directory contains public blog articles for the Webflow portfolio. Preserve
    - `blog:category`: category, e.g. Engineering, Research, HPC, ML / DL, Data Visualization, Art, Notes. New categories appear automatically.
    - `article:published_time`: ISO date, e.g. 2026-12-04
    - `keywords`: optional comma-separated tags
+   - `blog:tags`: optional comma-separated topic tags for filtering; an article can have multiple tags. These take priority over `keywords` in the index.
    - `blog:draft`: set to `true` to withhold the HTML from publication; remove or set `false` when ready
 3. `templates/article.html` is an optional starting point and is outside this directory so it is never indexed.
 4. Run `npm run test:blog` and `npm run build`. Commit/push when publication is requested. The existing Vercel Git integration redeploys main.

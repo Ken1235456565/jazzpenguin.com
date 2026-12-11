@@ -49,7 +49,7 @@ export function metadata(html, relative) {
     followupMonth,
     monthBasis: values['blog:month-basis'] || '',
     monthBasisZh: values['blog:month-basis:zh'] || '',
-    tags: (values.keywords || '').split(',').map(x => x.trim()).filter(Boolean),
+    tags: [...new Set((values['blog:tags'] || values.keywords || '').split(',').map(x => x.trim()).filter(Boolean))],
     draft: /^(true|1|yes)$/i.test(values['blog:draft'] || ''),
     path: `/articles/${relative.split('/').map(encodeURIComponent).join('/')}`,
     url: `${origin}/articles/${relative.split('/').map(encodeURIComponent).join('/')}`,

@@ -16,6 +16,12 @@ test('HTML metadata preserves titles, categories, dates and safe URLs', () => {
   assert.throws(() => metadata('<head><title>T</title><meta name="blog:date" content="tomorrow"></head>', 'bad.html'), /ISO/);
 });
 
+test('An article can have multiple topic tags without turning its SEO keywords into filters', () => {
+  const record = metadata(`<head><title>Parallel experiments</title><meta name="blog:category" content="Performance"><meta name="blog:tags" content=" Engineering, HPC, Performance, HPC, "><meta name="keywords" content="project name, bilingual"></head>`, 'parallel/index.html');
+  assert.equal(record.category, 'Performance');
+  assert.deepEqual(record.tags, ['Engineering', 'HPC', 'Performance']);
+});
+
 test('Project month metadata retains bilingual periods and independent follow-up months', () => {
   const html = `<head><title>Project</title>
     <meta name="article:published_time" content="2026-12-11">

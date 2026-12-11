@@ -1,3 +1,11 @@
+<style>
+.kz .k-blog-card{min-width:0;border-top:1px solid #555;padding:28px 0 32px}
+.kz .k-blog-card>.k-blog-entry{padding:0;border:0}
+.kz .k-blog-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.kz a.k-blog-tag{display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;border:1px solid #555;background:#111;color:#bbb;font:14px/22px Arial,Helvetica,sans-serif;text-decoration:none}
+.kz a.k-blog-tag:hover,.kz a.k-blog-tag[aria-current=true]{border-color:#fff;background:#222;color:#fff}
+.kz a.k-blog-tag:focus-visible{outline:2px solid #fff;outline-offset:4px}
+</style>
 <script>
 (() => {
   const root = document.querySelector('[data-page="blog"]');
@@ -10,6 +18,7 @@
   const empty = root.querySelector('[data-blog-empty]');
   const error = root.querySelector('[data-blog-error]');
   const host = 'https://jazzpenguin-com.vercel.app';
+  category.closest('label').firstChild.textContent = 'Tags';
   if (!root.querySelector('[data-blog-library]')) {
     const directory = document.createElement('p');
     directory.className = 'k-resource-links';
@@ -22,14 +31,13 @@
   }
   sort.querySelector('[value="newest"]').textContent = 'Project month · newest first';
   sort.querySelector('[value="oldest"]').textContent = 'Project month · oldest first';
-  const baseCategories = ['Engineering', 'Research', 'HPC', 'ML / DL', 'Data Visualization', 'Art', 'Notes'];
   let articles = [];
   let loaded = false;
   let loading = false;
 
   function readQuery() {
     const params = new URLSearchParams(location.search);
-    const requested = params.get('category') || 'all';
+    const requested = params.get('tag') || params.get('category') || 'all';
     category.value = [...category.options].some(x => x.value === requested) ? requested : 'all';
     search.value = params.get('q') || '';
     sort.value = ['newest', 'oldest', 'title'].includes(params.get('sort')) ? params.get('sort') : 'newest';
@@ -37,7 +45,8 @@
 
   function writeQuery() {
     const url = new URL(location.href);
-    for (const [key, value, fallback] of [['category', category.value, 'all'], ['q', search.value.trim(), ''], ['sort', sort.value, 'newest']]) {
+    url.searchParams.delete('category');
+    for (const [key, value, fallback] of [['tag', category.value, 'all'], ['q', search.value.trim(), ''], ['sort', sort.value, 'newest']]) {
       if (value === fallback) url.searchParams.delete(key);
       else url.searchParams.set(key, value);
     }
@@ -45,6 +54,8 @@
   }
 
   function articleLink(article) {
+    const card = document.createElement('article');
+    card.className = 'k-blog-card';
     const link = document.createElement('a');
     link.className = 'k-blog-entry';
     link.href = article.url;
@@ -55,7 +66,7 @@
       const parsed = new Date(article.date + 'T12:00:00Z');
       if (!Number.isNaN(parsed.valueOf())) period = parsed.toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'});
     }
-    meta.textContent = [article.category, period].filter(Boolean).join(' · ');
+    meta.textContent = [article.project, period].filter(Boolean).join(' · ');
     const title = document.createElement('h2');
     title.textContent = article.title;
     link.append(meta, title);
@@ -64,7 +75,31 @@
       description.textContent = article.description;
       link.append(description);
     }
-    return link;
+    const tags = document.createElement('div');
+    tags.className = 'k-blog-tags';
+    tags.setAttribute('aria-label', 'Article tags');
+    for (const tag of article.tags) {
+      const tagLink = document.createElement('a');
+      tagLink.className = 'k-blog-tag';
+      tagLink.dataset.blogTag = tag;
+      tagLink.textContent = tag;
+      tagLink.setAttribute('aria-label', `Filter by tag: ${tag}`);
+      if (category.value === tag) tagLink.setAttribute('aria-current', 'true');
+      const target = new URL(location.href);
+      target.searchParams.delete('category');
+      target.searchParams.set('tag', tag);
+      tagLink.href = target.href;
+      tagLink.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        category.value = tag;
+        render(true);
+        category.focus();
+      });
+      tags.append(tagLink);
+    }
+    card.append(link, tags);
+    return card;
   }
 
   function projectMonth(article) {
@@ -76,7 +111,7 @@
     if (!loaded) return;
     const term = search.value.trim().toLocaleLowerCase();
     const filtered = articles.filter(article =>
-      (category.value === 'all' || article.category === category.value) &&
+      (category.value === 'all' || article.tags.includes(category.value)) &&
       (!term || [article.title, article.titleZh, article.description, article.descriptionZh, article.project, article.category, ...article.tags].join(' ').toLocaleLowerCase().includes(term))
     ).sort((a, b) => sort.value === 'title' ? a.title.localeCompare(b.title) :
       (sort.value === 'oldest' ? projectMonth(a).localeCompare(projectMonth(b)) : projectMonth(b).localeCompare(projectMonth(a))) || a.title.localeCompare(b.title));
@@ -84,7 +119,7 @@
     count.textContent = `${filtered.length} ${filtered.length === 1 ? 'article' : 'articles'}`;
     empty.hidden = filtered.length > 0;
     empty.querySelector('h2').textContent = articles.length ? 'No articles match' : 'No articles yet';
-    empty.querySelector('p').textContent = articles.length ? 'Try another category or clear your search.' : 'Writing is on the way.';
+    empty.querySelector('p').textContent = articles.length ? 'Try another tag or clear your search.' : 'Writing is on the way.';
   }
 
   async function load() {
@@ -114,11 +149,11 @@
           projectPeriod: String(article.projectPeriod || ''),
           projectStartMonth: String(article.projectStartMonth || ''),
           projectEndMonth: String(article.projectEndMonth || ''),
-          tags: Array.isArray(article.tags) ? article.tags.map(String) : [],
+          tags: Array.isArray(article.tags) && article.tags.length ? [...new Set(article.tags.map(String).map(tag => tag.trim()).filter(Boolean))] : [String(article.category || 'Notes')],
         };
       });
-      const names = [...new Set([...baseCategories, ...articles.map(article => article.category)])];
-      category.replaceChildren(new Option('All categories', 'all'), ...names.map(name => new Option(name, name)));
+      const names = [...new Set(articles.flatMap(article => article.tags))].sort((a, b) => a.localeCompare(b));
+      category.replaceChildren(new Option('All tags', 'all'), ...names.map(name => new Option(`${name} (${articles.filter(article => article.tags.includes(name)).length})`, name)));
       loaded = true;
       readQuery();
       render();
