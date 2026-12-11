@@ -1,0 +1,26 @@
+{
+  "title": "Endless Patterns",
+  "medium": "Painting",
+  "format": "Images",
+  "tags": [
+    "Painting",
+    "Abstract",
+    "Patterns",
+    "Colour studies"
+  ],
+  "description": "An abstract painting exploring repeated marks, layered colour and rhythmic movement.",
+  "url": "https://teens-portfolio.webflow.io/endless-patterns",
+  "order": 5,
+  "cover": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b5db258daa5cdecf96e3a_green-gestural-pattern-preview.webp",
+  "gallery": [
+    {
+      "id": "artwork-green-gestural-pattern",
+      "src": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b5db3f1ff213e12b638f9_green-gestural-pattern.webp",
+      "thumbnail": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b5db258daa5cdecf96e3a_green-gestural-pattern-preview.webp",
+      "alt": "Interwoven red, blue, yellow, pink and white gestural marks on green paper",
+      "caption": "Green Gestural Pattern",
+      "width": 1512,
+      "height": 1040
+    }
+  ]
+}
