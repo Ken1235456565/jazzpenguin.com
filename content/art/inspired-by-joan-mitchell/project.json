@@ -1,0 +1,35 @@
+{
+  "title": "Inspired by Joan Mitchell",
+  "medium": "Painting",
+  "format": "Images",
+  "tags": [
+    "Painting",
+    "Abstract",
+    "Joan Mitchell",
+    "Colour studies"
+  ],
+  "description": "Two abstract paintings inspired by Joan Mitchell, exploring layered colour and gestural marks.",
+  "url": "https://teens-portfolio.webflow.io/inspired-by-joan-mitchell",
+  "order": 3,
+  "cover": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b41816701dbb9adda84cd_inspired-by-joan-mitchell-01-warm-gestures-preview.webp",
+  "gallery": [
+    {
+      "id": "artwork-01-warm-gestures",
+      "src": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b4182de651ac74d285c13_inspired-by-joan-mitchell-01-warm-gestures.webp",
+      "thumbnail": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b41816701dbb9adda84cd_inspired-by-joan-mitchell-01-warm-gestures-preview.webp",
+      "alt": "Warm abstract painting with rust, cream, gold and dark gestural marks",
+      "caption": "Warm abstract painting with rust, cream, gold and dark gestural marks",
+      "width": 3220,
+      "height": 2340
+    },
+    {
+      "id": "artwork-02-violet-gestures",
+      "src": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b4181276191cd4f16a305_inspired-by-joan-mitchell-02-violet-gestures.webp",
+      "thumbnail": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b4181f1e14192b7e7606a_inspired-by-joan-mitchell-02-violet-gestures-preview.webp",
+      "alt": "Abstract painting with violet, pale blue, cream and dark gestural marks",
+      "caption": "Abstract painting with violet, pale blue, cream and dark gestural marks",
+      "width": 3168,
+      "height": 2448
+    }
+  ]
+}

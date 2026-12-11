@@ -1,0 +1,53 @@
+{
+  "title": "Inspired by Cy Twombly",
+  "medium": "Painting",
+  "format": "Images",
+  "tags": [
+    "Painting",
+    "Abstract",
+    "Cy Twombly",
+    "Gesture"
+  ],
+  "description": "Paintings inspired by Cy Twombly, exploring gesture, layered paint and handwritten marks.",
+  "url": "https://teens-portfolio.webflow.io/inspired-by-cy-twombly",
+  "order": 2,
+  "cover": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b4180c54e8ada34056b1d_inspired-by-cy-twombly-01-blue-gesture-preview.webp",
+  "gallery": [
+    {
+      "id": "artwork-01-blue-gesture",
+      "src": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b4180a5f676e98e5e3086_inspired-by-cy-twombly-01-blue-gesture.webp",
+      "thumbnail": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b4180c54e8ada34056b1d_inspired-by-cy-twombly-01-blue-gesture-preview.webp",
+      "alt": "Blue gestural painting on an off-white canvas",
+      "caption": "Blue gestural painting on an off-white canvas",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "id": "artwork-02-written-marks",
+      "src": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b418003c0dbb838f770d1_inspired-by-cy-twombly-02-written-marks.webp",
+      "thumbnail": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b41809ac0c1d19b8f270e_inspired-by-cy-twombly-02-written-marks-preview.webp",
+      "alt": "Paint, handwritten names and scattered colour on an off-white canvas",
+      "caption": "Paint, handwritten names and scattered colour on an off-white canvas",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "id": "artwork-03-wall-installation",
+      "src": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b4181c54e8ada34056b35_inspired-by-cy-twombly-03-wall-installation.webp",
+      "thumbnail": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b41818dee603de1c22fa4_inspired-by-cy-twombly-03-wall-installation-preview.webp",
+      "alt": "Two abstract paintings hanging on a warm cream wall",
+      "caption": "Two abstract paintings hanging on a warm cream wall",
+      "width": 4096,
+      "height": 3072
+    },
+    {
+      "id": "artwork-04-layered-paint",
+      "src": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b41823908dfecaf0c5bf5_inspired-by-cy-twombly-04-layered-paint.webp",
+      "thumbnail": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b41814dcda4084632a198_inspired-by-cy-twombly-04-layered-paint-preview.webp",
+      "alt": "Layered yellow, green, purple and blue impasto painting",
+      "caption": "Layered yellow, green, purple and blue impasto painting",
+      "width": 4000,
+      "height": 3000
+    }
+  ]
+}

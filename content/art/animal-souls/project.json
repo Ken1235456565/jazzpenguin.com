@@ -1,0 +1,52 @@
+{
+  "title": "Animal Souls",
+  "medium": "Painting",
+  "format": "Images",
+  "tags": [
+    "Painting",
+    "Animals",
+    "Animal Souls"
+  ],
+  "description": "Paintings exploring the spirit and presence of animals.",
+  "url": "https://teens-portfolio.webflow.io/animal-souls",
+  "order": 4,
+  "cover": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b41818fb8321ad9e7e7c0_animal-souls-01-spiders-and-flowers-preview.webp",
+  "gallery": [
+    {
+      "id": "artwork-01-spiders-and-flowers",
+      "src": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b41819ac0c1d19b8f2727_animal-souls-01-spiders-and-flowers.webp",
+      "thumbnail": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b41818fb8321ad9e7e7c0_animal-souls-01-spiders-and-flowers-preview.webp",
+      "alt": "Spiders and colourful flowers on two canvases",
+      "caption": "Spiders and colourful flowers on two canvases",
+      "width": 1404,
+      "height": 1120
+    },
+    {
+      "id": "artwork-02-curled-cat",
+      "src": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b4181164d68c66bf36146_animal-souls-02-curled-cat.webp",
+      "thumbnail": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b4181b581ec7383847b44_animal-souls-02-curled-cat-preview.webp",
+      "alt": "A curled yellow cat against a blue-green background",
+      "caption": "A curled yellow cat against a blue-green background",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "id": "artwork-03-white-fox",
+      "src": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b4180cb33fe418ea35957_animal-souls-03-white-fox.webp",
+      "thumbnail": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b41800956e94248e481bd_animal-souls-03-white-fox-preview.webp",
+      "alt": "A white fox with flowing tails against green and purple",
+      "caption": "A white fox with flowing tails against green and purple",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "id": "artwork-04-budgerigar",
+      "src": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b41808dee603de1c22f95_animal-souls-04-budgerigar.webp",
+      "thumbnail": "https://s3.amazonaws.com/webflow-prod-assets/6b0d2e5fa885b456c23eb291/6b1b4180b9ce230fe89a6590_animal-souls-04-budgerigar-preview.webp",
+      "alt": "A blue and white budgerigar with a yellow beak",
+      "caption": "A blue and white budgerigar with a yellow beak",
+      "width": 1254,
+      "height": 1254
+    }
+  ]
+}
