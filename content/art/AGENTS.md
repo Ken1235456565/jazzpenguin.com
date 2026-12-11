@@ -2,7 +2,7 @@
 
 Each project lives at `content/art/<slug>/project.json`. Required fields: `title`, `medium`, `url`, and `description`. Optional fields: `tags`, `format`, `order`, `cover`, `draft`, and `gallery`.
 
-Media categories include Painting, Music, Animation, Sculpture, Virtual Art, Photography, and Mixed Media. New values appear automatically. Homepage Images collects every image from projects whose medium or tags include `Painting`.
+Media categories include Painting, Music, Animation, Sculpture, Virtual Art, Photography, and Mixed Media. New values appear automatically. Homepage Images collects every image from projects whose medium or tags include `Painting`. Set `homepage: false` on an individual gallery image to exclude it from the homepage queue while retaining it in its project gallery and lightbox.
 
 For an existing project, add images under its `images/` directory and run `npm run build:art`. Image filenames automatically become stable anchors, e.g. `new-painting.webp` → `#artwork-new-painting`. Keep filenames unchanged after publication. Existing Webflow-CDN images are recorded under `gallery` with stable IDs, src, thumbnail, alt, caption, width, and height.
 

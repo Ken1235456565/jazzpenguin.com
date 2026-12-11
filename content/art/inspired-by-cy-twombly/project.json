@@ -38,7 +38,8 @@
       "alt": "Two abstract paintings hanging on a warm cream wall",
       "caption": "Two abstract paintings hanging on a warm cream wall",
       "width": 4096,
-      "height": 3072
+      "height": 3072,
+      "homepage": false
     },
     {
       "id": "artwork-04-layered-paint",

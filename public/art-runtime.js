@@ -145,7 +145,7 @@
     const queue = preview.querySelector('[data-art-queue]');
     const rail = preview.querySelector('[data-art-queue-rail]');
     const track = preview.querySelector('[data-art-queue-track]');
-    const images = projects.filter(project => project.medium === 'Painting' || project.tags?.includes('Painting')).flatMap(project => project.gallery.map(image => ({...image, project})));
+    const images = projects.filter(project => project.medium === 'Painting' || project.tags?.includes('Painting')).flatMap(project => project.gallery.filter(image => image.homepage !== false).map(image => ({...image, project})));
     if (!images.length) { preview.dataset.artState = 'empty'; return; }
     preview.querySelector('[data-art-preview-empty]')?.remove();
     const makeGroup = clone => {
