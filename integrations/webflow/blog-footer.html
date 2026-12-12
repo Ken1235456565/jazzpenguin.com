@@ -19,16 +19,6 @@
   const error = root.querySelector('[data-blog-error]');
   const host = 'https://jazzpenguin-com.vercel.app';
   category.closest('label').firstChild.textContent = 'Tags';
-  if (!root.querySelector('[data-blog-library]')) {
-    const directory = document.createElement('p');
-    directory.className = 'k-resource-links';
-    const link = document.createElement('a');
-    link.href = host + '/blog-library.html';
-    link.dataset.blogLibrary = '';
-    link.textContent = 'Bilingual article library / 双语文章目录';
-    directory.append(link);
-    root.querySelector('.k-blog-controls').before(directory);
-  }
   sort.querySelector('[value="newest"]').textContent = 'Project month · newest first';
   sort.querySelector('[value="oldest"]').textContent = 'Project month · oldest first';
   let articles = [];
